@@ -413,20 +413,11 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
   function setSource(text, warn) { var s = $("source"); s.textContent = text; s.className = "status" + (warn ? " warn" : ""); }
 
-  // 먼저 본문에 암호를 실어 보내고(POST), 브라우저가 막으면 스크립트 태그 방식(JSONP)으로 한 번 더 시도한다.
+  // 암호는 본문에 실어 보낸다(POST). 주소에는 싣지 않는다.
   function fetchSheet(key) {
     return fetch(CFG.apiUrl, { method: "POST", body: JSON.stringify({ key: key }), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .catch(function () {
-        return new Promise(function (resolve, reject) {
-          var cb = "labelCb" + Date.now(), sc = document.createElement("script");
-          var done = function () { delete window[cb]; sc.remove(); };
-          window[cb] = function (d) { done(); resolve(d); };
-          sc.onerror = function () { done(); reject(new Error("시트 읽기 주소에 연결하지 못했습니다.")); };
-          sc.src = CFG.apiUrl + (CFG.apiUrl.indexOf("?") < 0 ? "?" : "&") + "key=" + encodeURIComponent(key) + "&callback=" + cb;
-          document.head.appendChild(sc);
-        });
-      });
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); },
+            function () { throw new Error("시트 읽기 주소에 연결하지 못했습니다. 인터넷 연결을 확인하세요."); });
   }
   function loadSheet(key) {
     setSource("시트에서 상품을 불러오는 중…");
