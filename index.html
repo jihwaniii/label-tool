@@ -6,13 +6,13 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --ink:#1c1f24; --muted:#667085; --line:#d9dde3; --bg:#f3f4f6; --accent:#1f5fbf; --warn:#b54708; }
+  :root { --ink:#1c1f24; --muted:#667085; --line:#d9dde3; --bg:#f3f4f6; --accent:#F37021; --accent-ink:#B4480A; --tint:#FFF1E6; --warn:#b42318; }  /* 강조색: 에르메스 오렌지 */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body { font: 14px/1.5 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; color: var(--ink); background: var(--bg); }
   .app { display: grid; grid-template-columns: 380px 1fr; height: 100vh; }
   .panel { background: #fff; border-right: 1px solid var(--line); overflow: auto; padding: 18px 18px 28px; }
-  .panel h1 { font-size: 17px; margin: 0 0 2px; }
+  .panel h1 { font-size: 17px; margin: 0 0 2px; padding-left: 10px; border-left: 5px solid var(--accent); }
   .panel .sub { color: var(--muted); font-size: 12px; margin: 0 0 14px; }
   fieldset { border: 0; border-top: 1px solid var(--line); margin: 0; padding: 14px 0 4px; }
   legend { font-weight: 700; font-size: 13px; padding: 0 8px 0 0; }
@@ -28,17 +28,17 @@
   .checks label { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; }
   #productList { height: 112px; margin-top: 6px; }
   .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
-  .status { margin-top: 12px; padding: 9px 11px; border-radius: 6px; background: #eef4ff; font-size: 12.5px; }
-  .status.warn { background: #fff4e5; color: var(--warn); }
-  button.small { margin-top: 6px; padding: 6px 10px; font: inherit; font-size: 12.5px; color: var(--accent); background: #fff; border: 1px solid var(--accent); border-radius: 6px; cursor: pointer; }
+  .status { margin-top: 12px; padding: 9px 11px; border-radius: 6px; background: var(--tint); font-size: 12.5px; }
+  .status.warn { background: #fdecea; color: var(--warn); }
+  button.small { margin-top: 6px; padding: 6px 10px; font: inherit; font-size: 12.5px; color: var(--accent-ink); background: #fff; border: 1px solid var(--accent); border-radius: 6px; cursor: pointer; }
   #source { margin-top: 0; }
   .reco-title { font-size: 12.5px; font-weight: 700; margin: 10px 0 4px; }
   .reco-btn { display: block; width: 100%; text-align: left; margin-top: 5px; padding: 7px 10px; font: inherit; font-size: 12.5px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
-  .reco-btn.first { border-color: var(--accent); background: #eef4ff; }
+  .reco-btn.first { border-color: var(--accent); background: var(--tint); }
   .reco-btn:hover { border-color: var(--accent); }
-  button.primary { width: 100%; margin-top: 14px; padding: 10px; font: inherit; font-weight: 700; color: #fff; background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+  button.primary { width: 100%; margin-top: 14px; padding: 10px; font: inherit; font-weight: 700; color: #241003; background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
   details { margin-top: 8px; }
-  summary { cursor: pointer; font-size: 12.5px; color: var(--accent); }
+  summary { cursor: pointer; font-size: 12.5px; color: var(--accent-ink); }
   .stage { overflow: auto; padding: 24px; }
   .holder { margin: 0 auto; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.18); }
 
